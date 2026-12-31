@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free, privacy-friendly developer utilities that run in your browser.">
+  <meta name="theme-color" content="#100d1c">
+  <title>DevToolkit — Developer tools, all in one place</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="DevToolkit home"><span class="brand-mark">&lt;/&gt;</span><span>DevToolkit</span></a>
+    <div class="top-actions">
+      <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle color theme" title="Toggle theme">☼</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="status-dot"></span> FREE · OPEN SOURCE · PRIVACY FRIENDLY</div>
+      <h1>Developer tools,<br><span>all in one place.</span></h1>
+      <p>Small, dependable utilities for everyday development. No account, no uploads, no fuss.</p>
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="tool-search" type="search" placeholder="Search tools..." autocomplete="off" aria-label="Search tools"><kbd> / </kbd></label>
+    </section>
+
+    <section class="workspace" aria-label="Developer tools">
+      <aside class="sidebar">
+        <p class="side-label">TOOLS</p>
+        <nav id="tool-nav" aria-label="Tool navigation"></nav>
+        <div class="privacy-note"><span>◈</span><div><strong>Private by design</strong><small>Your inputs stay in this browser.</small></div></div>
+      </aside>
+
+      <section class="tool-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow" id="tool-category">DEVELOPER UTILITIES</p><h2 id="tool-title">JSON Formatter</h2><p id="tool-description">Format, minify and validate JSON.</p></div>
+          <span class="local-pill"><span class="status-dot"></span> Runs locally</span>
+        </div>
+        <div id="tool-content"></div>
+        <div id="tool-message" class="message" role="status" aria-live="polite"></div>
+      </section>
+    </section>
+    <footer><span>© <span id="year"></span> DevToolkit</span><span>Made for developers · <a href="https://github.com/" target="_blank" rel="noreferrer">Contribute on GitHub ↗</a></span></footer>
+  </main>
+</body>
+</html>
