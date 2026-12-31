@@ -30,7 +30,16 @@
     <section class="workspace" aria-label="Developer tools">
       <aside class="sidebar">
         <p class="side-label">TOOLS</p>
-        <nav id="tool-nav" aria-label="Tool navigation"></nav>
+        <nav id="tool-nav" aria-label="Tool navigation">
+          <button class="nav-item active" type="button" data-tool="json"><span class="nav-icon">{}</span><span>JSON Formatter</span></button>
+          <button class="nav-item" type="button" data-tool="base64"><span class="nav-icon">64</span><span>Base64 Encoder</span></button>
+          <button class="nav-item" type="button" data-tool="uuid"><span class="nav-icon">◇</span><span>UUID Generator</span></button>
+          <button class="nav-item" type="button" data-tool="url"><span class="nav-icon">↗</span><span>URL Parser</span></button>
+          <button class="nav-item" type="button" data-tool="timestamp"><span class="nav-icon">◷</span><span>Timestamp Converter</span></button>
+          <button class="nav-item" type="button" data-tool="diff"><span class="nav-icon">±</span><span>Text Diff Checker</span></button>
+          <button class="nav-item" type="button" data-tool="regex"><span class="nav-icon">.*</span><span>Regex Tester</span></button>
+          <button class="nav-item" type="button" data-tool="hash"><span class="nav-icon">#</span><span>Hash Generator</span></button>
+        </nav>
         <div class="privacy-note"><span>◈</span><div><strong>Private by design</strong><small>Your inputs stay in this browser.</small></div></div>
       </aside>
 
@@ -39,11 +48,61 @@
           <div><p class="eyebrow" id="tool-category">DEVELOPER UTILITIES</p><h2 id="tool-title">JSON Formatter</h2><p id="tool-description">Format, minify and validate JSON.</p></div>
           <span class="local-pill"><span class="status-dot"></span> Runs locally</span>
         </div>
-        <div id="tool-content"></div>
+        <div id="tool-content">
+          <div class="tool-body">
+            <label><span class="field-label">INPUT</span><textarea id="initial-json-input" class="editor" spellcheck="false">{
+  "project": "DevToolkit",
+  "openSource": true
+}</textarea></label>
+            <div class="actions">
+              <button class="btn primary" id="initial-json-format" type="button">Format</button>
+              <button class="btn" id="initial-json-minify" type="button">Minify</button>
+              <button class="btn" id="initial-json-clear" type="button">Clear</button>
+              <button class="btn" id="initial-json-copy" type="button">Copy result</button>
+            </div>
+            <label><span class="field-label">OUTPUT</span><pre id="initial-json-output" class="output"></pre></label>
+          </div>
+        </div>
         <div id="tool-message" class="message" role="status" aria-live="polite"></div>
       </section>
     </section>
     <footer><span>© <span id="year"></span> DevToolkit</span><span>Made for developers · <a href="https://github.com/" target="_blank" rel="noreferrer">Contribute on GitHub ↗</a></span></footer>
+  <script>
+    // Static first-paint fallback: the default tool and navigation are visible immediately,
+    // even before the JavaScript module finishes loading.
+    (() => {
+      const input = document.querySelector('#initial-json-input');
+      const output = document.querySelector('#initial-json-output');
+      const status = document.querySelector('#tool-message');
+      const run = minify => {
+        try {
+          const parsed = JSON.parse(input.value);
+          output.textContent = minify ? JSON.stringify(parsed) : JSON.stringify(parsed, null, 2);
+          status.textContent = 'Valid JSON.';
+          status.classList.remove('error');
+        } catch (error) {
+          output.textContent = '';
+          status.textContent = `Invalid JSON: ${error.message}`;
+          status.classList.add('error');
+        }
+      };
+      document.querySelector('#initial-json-format').addEventListener('click', () => run(false));
+      document.querySelector('#initial-json-minify').addEventListener('click', () => run(true));
+      document.querySelector('#initial-json-clear').addEventListener('click', () => { input.value = ''; output.textContent = ''; status.textContent = ''; });
+      document.querySelector('#initial-json-copy').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(output.textContent); status.textContent = 'Copied to clipboard.'; }
+        catch { status.textContent = 'Clipboard access was blocked by the browser.'; status.classList.add('error'); }
+      });
+      document.querySelectorAll('#tool-nav [data-tool]').forEach(button => {
+        button.addEventListener('click', () => {
+          document.querySelectorAll('#tool-nav [data-tool]').forEach(item => item.classList.toggle('active', item === button));
+          if (button.dataset.tool !== 'json') {
+            status.textContent = 'Loading tool… If this message stays here, refresh the page or check that assets/js/app.js is being served.';
+          }
+        });
+      });
+    })();
+  </script>
   </main>
 </body>
 </html>
